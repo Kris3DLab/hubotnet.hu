@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HU SOFTWARE BOT NET | Discord Bot Szolgáltatás</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #3aa8ff;
+      --primary2: #7fd1ff;
+      --dark: #04070d;
+      --card: rgba(10, 18, 30, 0.85);
+      --text: #ffffff;
+      --muted: #9fb3c8;
+      --red: #ff4d4d;
+      --gold: #ffb84d;
+      --blue: #5ee7ff;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, rgba(58, 168, 255, 0.18), transparent 35%),
+                  radial-gradient(circle at bottom right, rgba(94, 231, 255, 0.12), transparent 35%),
+                  #030503;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      pointer-events: none;
+      z-index: -1;
+      animation: gridMove 18s linear infinite;
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: rgba(58, 168, 255, 0.14);
+      filter: blur(70px);
+      top: 12%;
+      right: -120px;
+      z-index: -1;
+      animation: orbFloat 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .glow-orb.two {
+      width: 280px;
+      height: 280px;
+      background: rgba(94, 231, 255, 0.12);
+      left: -100px;
+      top: 62%;
+      animation-delay: -3s;
+    }
+
+    @keyframes gridMove {
+      from { background-position: 0 0; }
+      to { background-position: 42px 42px; }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-35px) scale(1.08); }
+    }
+
+    header {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      padding: 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: slideDown .8s ease both;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #062a4f);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 28px rgba(58, 168, 255, 0.45);
+      font-weight: 900;
+      animation: pulseLogo 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { box-shadow: 0 0 22px rgba(58, 168, 255, 0.35); }
+      50% { box-shadow: 0 0 42px rgba(58, 168, 255, 0.75); }
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    nav a:hover {
+      color: var(--primary2);
+    }
+
+    .hero {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      padding: 70px 0 45px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(58, 168, 255, 0.35);
+      border-radius: 999px;
+      color: var(--primary2);
+      background: rgba(58, 168, 255, 0.08);
+      font-size: 14px;
+      margin-bottom: 22px;
+      animation: fadeUp .85s ease both;
+    }
+
+    .hero h1 { animation: fadeUp .9s ease .12s both; }
+    .hero p { animation: fadeUp .9s ease .24s both; }
+    .hero .buttons { animation: fadeUp .9s ease .36s both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: .95;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: var(--primary2);
+      text-shadow: 0 0 28px rgba(58, 168, 255, 0.45);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: .25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #020812;
+      box-shadow: 0 0 28px rgba(58, 168, 255, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 40px rgba(58, 168, 255, 0.65);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,.14);
+      color: white;
+      background: rgba(255,255,255,.05);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary2);
+    }
+
+    .bot-card {
+      background: linear-gradient(180deg, rgba(58,168,255,.12), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.45);
+      position: relative;
+      overflow: hidden;
+      animation: float 4s ease-in-out infinite, fadeUp .9s ease .45s both;
+      transform-style: preserve-3d;
+    }
+
+    .bot-card:hover {
+      border-color: rgba(58,168,255,.55);
+      box-shadow: 0 35px 100px rgba(58,168,255,.18);
+    }
+
+    .bot-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: rgba(58,168,255,.25);
+      filter: blur(55px);
+      border-radius: 50%;
+      top: -80px;
+      right: -80px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .bot-screen {
+      position: relative;
+      background: #071424;
+      border: 1px solid rgba(58,168,255,.45);
+      border-radius: 22px;
+      padding: 22px;
+      min-height: 330px;
+    }
+
+    .screen-top {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 15px var(--primary);
+    }
+
+    .terminal-line {
+      color: #cfe9ff;
+      margin: 12px 0;
+      font-family: Consolas, monospace;
+      font-size: 15px;
+      opacity: 0;
+      transform: translateX(-12px);
+      animation: terminalIn .55s ease forwards;
+    }
+
+    .terminal-line:nth-child(2) { animation-delay: .7s; }
+    .terminal-line:nth-child(3) { animation-delay: 1s; }
+    .terminal-line:nth-child(4) { animation-delay: 1.3s; }
+    .terminal-line:nth-child(5) { animation-delay: 1.6s; }
+    .terminal-line:nth-child(6) { animation-delay: 1.9s; }
+    .terminal-line:nth-child(7) { animation-delay: 2.2s; }
+    .terminal-line:nth-child(8) { animation-delay: 2.5s; }
+
+    @keyframes terminalIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    section {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 26px;
+      padding: 28px;
+      position: relative;
+      transition: .25s;
+      overflow: hidden;
+    }
+
+    .price-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.08), transparent);
+      transform: translateX(-120%);
+      transition: .7s;
+    }
+
+    .price-card:hover::before {
+      transform: translateX(120%);
+    }
+
+    .price-card:hover {
+      transform: translateY(-10px) scale(1.015);
+      border-color: rgba(58,168,255,.65);
+      box-shadow: 0 0 45px rgba(58,168,255,.22);
+    }
+
+    .price-card.reveal.active {
+      animation: packagePop .75s ease both;
+    }
+
+    .price-card.reveal.active:nth-child(2) { animation-delay: .12s; }
+    .price-card.reveal.active:nth-child(3) { animation-delay: .24s; }
+
+    @keyframes packagePop {
+      0% { opacity: 0; transform: translateY(55px) scale(.94); }
+      65% { opacity: 1; transform: translateY(-8px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .price-card.vip {
+      border-color: rgba(255,184,77,.45);
+    }
+
+    .price-card.premium {
+      border-color: rgba(94,231,255,.45);
+      background: linear-gradient(180deg, rgba(94,231,255,.08), rgba(12,20,14,.85));
+    }
+
+    .tag {
+      font-size: 13px;
+      color: var(--primary2);
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .price-card h3 {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 30px;
+      font-weight: 900;
+      margin: 20px 0;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    li {
+      color: #e3f2ff;
+      line-height: 1.45;
+    }
+
+    li.no {
+      color: #ffb4b4;
+      opacity: .8;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 22px;
+      padding: 22px;
+      transition: .25s;
+    }
+
+    .feature:hover {
+      transform: translateY(-6px);
+      border-color: rgba(58,168,255,.45);
+      box-shadow: 0 0 35px rgba(58,168,255,.12);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: 0.85s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .price-card.reveal:nth-child(2), .feature.reveal:nth-child(2) { transition-delay: .12s; }
+    .price-card.reveal:nth-child(3), .feature.reveal:nth-child(3) { transition-delay: .24s; }
+    .feature.reveal:nth-child(4) { transition-delay: .36s; }
+
+    .feature h4 {
+      margin-bottom: 10px;
+      color: var(--primary2);
+    }
+
+    .feature p {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(58,168,255,.16), rgba(255,255,255,.05));
+      border: 1px solid rgba(58,168,255,.25);
+      border-radius: 30px;
+      padding: 48px 24px;
+    }
+
+    .cta h2 {
+      font-size: clamp(30px, 5vw, 50px);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px 20px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 35px; }
+      .pricing { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .features { grid-template-columns: 1fr; }
+      h1 { letter-spacing: -1px; }
+      .bot-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow-orb"></div>
+  <div class="glow-orb two"></div>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">
+        <img src="ikon.png" alt="logo" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">
+      </div>
+      <div>
+        HU SOFTWARE BOT NET
+      </div>
+    </div>
+    <nav>
+      <a href="#csomagok">Csomagok</a>
+      <a href="#funkciok">Funkciók</a>
+      <a href="#rendeles">Rendelés</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="badge">⚡ Egyedi Discord botok magyar szerverekhez</div>
+        <h1>Profi <span>Discord bot</span><br>gyorsan és megbízhatóan.</h1>
+        <p>
+          Egyedi slash commandok, log rendszer, automod, anti-spam, ticket, verify,
+          giveaway és még több funkció egy helyen. Válaszd ki a csomagot, és építsünk
+          egy botot a szerveredhez.
+        </p>
+        <div class="buttons">
+          <a href="#csomagok" class="btn btn-primary">Csomagok megtekintése</a>
+          <a href="#rendeles" class="btn btn-secondary">Rendelés indítása</a>
+        </div>
+      </div>
+
+      <div class="bot-card">
+        <div class="bot-screen">
+          <div class="screen-top">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+          <div class="terminal-line">/help → parancslista betöltve</div>
+          <div class="terminal-line">/ticket → support panel létrehozva</div>
+          <div class="terminal-line">/verify → gombos ellenőrzés aktív</div>
+          <div class="terminal-line">/giveaway → nyereményjáték indítva</div>
+          <div class="terminal-line">Anti-Spam: ON</div>
+          <div class="terminal-line">AutoMod: ON</div>
+          <div class="terminal-line">Status: ONLINE ✅</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="csomagok">
+      <div class="section-title reveal">
+        <h2>Bot csomagok</h2>
+        <p>Válaszd ki, hogy milyen szintű bot kell a szerveredre.</p>
+      </div>
+
+      <div class="pricing">
+        <div class="price-card reveal">
+          <div class="tag">Kezdő csomag</div>
+          <h3>ALAP BOT</h3>
+          <div class="price">1200 Ft <small>/ 800 Robux</small></div>
+          <ul>
+            <li>✅ Alap log rendszer</li>
+            <li>✅ 6 egyedi slash command</li>
+            <li>✅ Alap AutoMod</li>
+            <li>✅ Egyszerű Anti-Spam</li>
+            <li>✅ Welcome / Goodbye üzenetek</li>
+            <li>✅ Ping / Info / Help parancsok</li>
+            <li class="no">❌ Ticket rendszer</li>
+            <li class="no">❌ Reaction role</li>
+            <li class="no">❌ Giveaway rendszer</li>
+          </ul>
+          <a href="#rendeles" class="btn btn-secondary">Alap bot kérek</a>
+        </div>
+
+        <div class="price-card vip reveal">
+          <div class="tag" style="color:var(--gold);">Legjobb ár/érték</div>
+          <h3>VIP BOT</h3>
+          <div class="price">3200 Ft <small>/ 1800 Robux</small></div>
+          <ul>
+            <li>✅ Fejlettebb log rendszer</li>
+            <li>✅ 13 egyedi slash command</li>
+            <li>✅ Link / invite szűrés</li>
+            <li>✅ Warn + ideiglenes mute</li>
+            <li>✅ Ticket rendszer</li>
+            <li>✅ Reaction role rendszer</li>
+            <li>✅ Verify gomb</li>
+            <li>✅ Alap statisztikák</li>
+            <li class="no">❌ Giveaway rendszer</li>
+          </ul>
+          <a href="#rendeles" class="btn btn-primary">VIP bot kérek</a>
+        </div>
+
+        <div class="price-card premium reveal">
+          <div class="tag" style="color:var(--blue);">Teljes rendszer</div>
+          <h3>PREMIUM BOT</h3>
+          <div class="price">7000 Ft <small>/ 3500 Robux</small></div>
+          <ul>
+            <li>✅ Teljes log rendszer</li>
+            <li>✅ 21 egyedi slash command</li>
+            <li>✅ Intelligens AutoMod</li>
+            <li>✅ Intelligens Anti-Spam</li>
+            <li>✅ Fejlett Anti-Nuke</li>
+            <li>✅ Haladó Ticket rendszer</li>
+            <li>✅ Giveaway rendszer</li>
+            <li>✅ XP rendszer</li>
+            <li>✅ Időzített üzenetek</li>
+          </ul>
+          <a href="#rendeles" class="btn btn-secondary">Premium bot kérek</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="funkciok">
+      <div class="section-title reveal">
+        <h2>Miért jó?</h2>
+        <p>Nem csak botot kapsz, hanem egy kész rendszert a Discord szerveredhez.</p>
+      </div>
+
+      <div class="features">
+        <div class="feature reveal">
+          <h4>🛡️ Védelem</h4>
+          <p>Anti-spam, automod, invite szűrés, caps lock védelem és prémium csomagban anti-nuke.</p>
+        </div>
+        <div class="feature reveal">
+          <h4>🎫 Support</h4>
+          <p>Ticket rendszer, logolás, transcript és több panel a komolyabb szerverekhez.</p>
+        </div>
+        <div class="feature reveal">
+          <h4>⚙️ Egyedi parancsok</h4>
+          <p>Olyan slash commandokat kapsz, amiket te kérsz a saját szerveredhez.</p>
+        </div>
+        <div class="feature reveal">
+          <h4>📊 Statisztika</h4>
+          <p>User count, aktivitás és dashboard jellegű statisztikai megoldások.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rendeles">
+      <div class="cta reveal">
+        <h2>Kell egy saját bot?</h2>
+        <p>Írj Discordon, válaszd ki a csomagot, és megcsináljuk a szerveredhez illő botot.</p>
+        <h4 style="margin-top:-10px;color:var(--primary2);font-weight:400;">Nyugodtan vegyél tőlünk, nem harapunk.</h4>
+		<p>
+        <div class="buttons" style="justify-content:center;">
+          <a href="https://discord.gg/hX6bh4Ev4Q" class="btn btn-primary">Discord szerver</a>
+          <a href="#csomagok" class="btn btn-secondary">Csomagok újra</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    HU SOFTWARE BOT NET<br>
+    𝘗𝘰𝘸𝘦𝘳𝘦𝘥 𝘣𝘺 𝘈𝘪𝘥𝘦𝘯𝘤𝘳𝘰𝘴𝘴 & 𝘒𝘳𝘪𝘴3𝘋𝘓𝘢𝘣 𝘌𝘯𝘵𝘦𝘳𝘵𝘢𝘪𝘯𝘮𝘦𝘯𝘵
+  </footer>
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+      reveals.forEach((element) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const revealPoint = 120;
+
+        if (elementTop < windowHeight - revealPoint) {
+          element.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      document.querySelector('.bg-grid').style.transform = `translateY(${scrolled * 0.08}px)`;
+      document.querySelector('.glow-orb').style.transform = `translateY(${scrolled * 0.12}px)`;
+      document.querySelector('.glow-orb.two').style.transform = `translateY(${-scrolled * 0.08}px)`;
+    });
+  </script>
+</body>
+</html>
